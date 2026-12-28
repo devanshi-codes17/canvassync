@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CanvasSync — Collaborative Whiteboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <strong>CanvasSync</strong>
+      <span id="status-badge" class="badge badge-connecting">Connecting...</span>
+      <span id="buffer-badge" class="badge badge-buffer hidden">0 buffered</span>
+    </div>
+
+    <div class="controls">
+      <label class="role-select">
+        Role:
+        <select id="role-select" aria-label="Select role">
+          <option value="editor">Editor</option>
+          <option value="viewer">Viewer (Read-Only)</option>
+        </select>
+      </label>
+
+      <input type="color" id="color-picker" value="#38bdf8" aria-label="Stroke color" />
+      <button id="add-note-btn" type="button">+ Sticky Note</button>
+      <button id="undo-btn" type="button">Undo</button>
+      <button id="clear-btn" type="button">Clear</button>
+      <button id="offline-toggle-btn" type="button">Simulate Offline</button>
+    </div>
+  </header>
+
+  <main class="board-container">
+    <canvas id="board"></canvas>
+    <div id="notes-layer" class="overlay-layer"></div>
+    <div id="cursors-layer" class="overlay-layer"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
